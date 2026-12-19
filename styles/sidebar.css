@@ -357,7 +357,7 @@ input[type="range"]::-moz-range-thumb {
 
 .custom-select.open .custom-select-trigger {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 10%, transparent);
 }
 
 .custom-select-trigger::after {
@@ -418,13 +418,11 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .custom-select-option.selected {
-    background: #f5f5f3;
-    color: #000000;
-}
-
-[data-theme="dark"] .custom-select-option.selected {
-    background: #1e5099;
-    color: #ffffff;
+    background: var(--color-bg-secondary);
+    color: var(--color-primary);
+    font-weight: 500;
+    /* 左侧竖条标记，与 hover 区分开 */
+    box-shadow: inset 2px 0 0 var(--color-link);
 }
 
 /* 保留原生 select 样式用于其他可能的 select */
@@ -452,7 +450,7 @@ input[type="range"]::-moz-range-thumb {
 
 .setting-select:focus {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 10%, transparent);
 }
 
 /* Size Buttons */
@@ -553,7 +551,7 @@ input[type="range"]::-moz-range-thumb {
 
 .bg-option.selected {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 2px rgba(44, 62, 80, 0.2);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 20%, transparent);
 }
 
 .bg-option.selected::after {
@@ -610,8 +608,9 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .status-toggle-btn.active {
-    background: #F5F5F3;
+    background: var(--color-bg-secondary);
     color: var(--color-primary);
+    border-color: color-mix(in srgb, var(--color-primary) 22%, var(--color-border));
 }
 
 .status-toggle-btn:not(.active) {

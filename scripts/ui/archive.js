@@ -410,6 +410,7 @@
 
     /** 右键菜单里「固定按钮」的勾选态 / 文案 */
     function refreshMenuState() {
+        if (els.btn) els.btn.classList.toggle('is-pinned', !!pinned);
         if (!els.menu) return;
         var item = els.menu.querySelector('[data-action="pin"]');
         if (!item) return;
@@ -435,7 +436,7 @@
             showDock(true);
         } else {
             refreshVisibility();
-            if (!pointerInside) scheduleHide();
+            scheduleHide();
         }
         refreshMenuState();
     }
@@ -449,6 +450,7 @@
         } catch (e) { /* 忽略：仅影响本次会话 */ }
         closePanel();
         showDock(false);
+        refreshMenuState();
 
         var hinted = false;
         try {
@@ -484,10 +486,13 @@
     function scheduleHide() {
         cancelHide();
         if (pinned) return;                      // 已固定：不自动收起
-        if (isHome() && !userHidden) return;
         hideTimer = setTimeout(function () {
             hideTimer = null;
-            if (pointerInside) return;
+            if (pointerInside) {
+                // 计时结束时指针还在热区：重新排一轮，指针离开后自然收起
+                scheduleHide();
+                return;
+            }
             showDock(false);
             closePanel();
             closeMenu();
@@ -528,7 +533,7 @@
             if (inside) {
                 cancelHide();
                 showDock(true);
-            } else if (!pinned && !(isHome() && !userHidden)) {
+            } else if (!pinned) {
                 scheduleHide();
             }
         });
@@ -652,6 +657,7 @@
 
         bindEvents();
         setTab('links');
+        refreshMenuState();
         refreshVisibility();
     }
 

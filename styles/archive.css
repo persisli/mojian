@@ -83,10 +83,26 @@ body.status-bar-visible .archive-dock {
                 0 4px 14px var(--color-shadow);
 }
 
+/* 深色主题：浅白光晕在暗底上过亮，改为低透明度柔光 + 中性描边 */
+[data-theme="dark"] .archive-btn:hover {
+    border-color: color-mix(in srgb, var(--color-primary) 32%, var(--color-border));
+    box-shadow: 0 8px 22px var(--color-shadow-hover),
+                0 0 0 3px color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+[data-theme="dark"] .archive-btn:focus-visible,
+[data-theme="dark"] .archive-btn.active {
+    border-color: color-mix(in srgb, var(--color-primary) 38%, var(--color-border));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 9%, transparent),
+                0 0 18px color-mix(in srgb, var(--color-primary) 10%, transparent),
+                0 4px 14px var(--color-shadow);
+}
+
 .archive-btn svg {
     width: 22px;
     height: 22px;
 }
+
 
 /* 展开面板 */
 .archive-panel {
@@ -268,7 +284,7 @@ body.status-bar-visible .archive-dock {
     color: var(--color-accent);
 }
 
-/* 「固定按钮」已启用 */
+/* 「固定按钮」已启用：文字变链接色 */
 .archive-menu-item.is-active {
     color: var(--color-link);
 }
@@ -276,6 +292,7 @@ body.status-bar-visible .archive-dock {
 .archive-menu-item.is-active:hover {
     color: var(--color-link-hover);
 }
+
 
 .archive-menu-item svg {
     width: 14px;

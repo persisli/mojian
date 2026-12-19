@@ -400,6 +400,19 @@
     pointer-events: none;
 }
 
+/* 深色下背景不可用：给缩略图盖一层灰色蒙版，一眼看出「不可点」 */
+[data-theme="dark"] .bg-option::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--color-text-muted) 55%, transparent);
+}
+
+/* 选中标记压在蒙版之上 */
+[data-theme="dark"] .bg-option.selected::after {
+    z-index: 2;
+}
+
 [data-theme="dark"] input[type="range"]:disabled,
 [data-theme="dark"] .setting-control:has(#bgOpacitySlider) {
     opacity: 0.5;
