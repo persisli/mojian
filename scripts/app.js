@@ -168,6 +168,7 @@ function showReadingMode(fileName) {
     if (window.Mojian.updateStatusBarDisplay) {
         window.Mojian.updateStatusBarDisplay();
     }
+    notifyModeChange();
 }
 
 function showWelcomeMode() {
@@ -187,6 +188,15 @@ function showWelcomeMode() {
     elements.readingTime.textContent = i18n.t('status.readingTime', { minutes: 0 });
     elements.progressPercent.textContent = '0%';
     window.scrollTo(0, 0);
+    notifyModeChange();
+}
+
+/** 主页 / 阅读页切换后通知其他模块（如故纸堆按模式决定显隐） */
+function notifyModeChange() {
+    if (window.Mojian.refreshArchiveDock) {
+        window.Mojian.refreshArchiveDock();
+    }
+    window.dispatchEvent(new CustomEvent('mojian:modechange'));
 }
 
 window.Mojian.showReadingMode = showReadingMode;

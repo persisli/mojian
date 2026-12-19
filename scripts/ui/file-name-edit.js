@@ -30,6 +30,10 @@ function disableFileNameEdit(save) {
             } catch (e) {
                 console.warn('Failed to update file name in localStorage:', e);
             }
+            // 标题改了就算「编辑过」：即使正文为空也归入故纸堆「文档」
+            if (window.Mojian.archiveRecordDoc) {
+                window.Mojian.archiveRecordDoc(true);
+            }
             window.Mojian.showToast(i18n.t('toast.fileNameUpdated') || '文件名已更新');
         } else {
             elements.fileName.textContent = state.currentFile.name;

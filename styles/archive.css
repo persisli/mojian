@@ -1,0 +1,311 @@
+/* ========================================
+   故纸堆（左下角悬浮入口）
+   ----------------------------------------
+   一个圆角方形悬浮按钮 + 向上展开的小面板：
+   面板顶部两页签（链接 / 文档），列表可滚动。
+   非主页时默认隐藏，鼠标移到左下角或双击左下角才显示。
+   ======================================== */
+
+.archive-dock {
+    position: fixed;
+    left: var(--space-lg);
+    bottom: var(--space-lg);
+    z-index: 95;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /* 默认隐藏：显示与否由 .is-visible 控制（见 archive.js 的显隐判定） */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity var(--transition-normal),
+                transform var(--transition-normal),
+                visibility var(--transition-normal);
+}
+
+.archive-dock.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* 状态栏显示时整体上移，避免被状态栏盖住 */
+body.status-bar-visible .archive-dock {
+    bottom: calc(var(--status-bar-height) + var(--space-md));
+}
+
+/* 入口按钮 */
+.archive-btn {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    box-shadow: 0 4px 14px var(--color-shadow);
+    transition: all var(--transition-normal);
+}
+
+.archive-btn:hover {
+    color: var(--color-primary);
+    border-color: color-mix(in srgb, #ffffff 75%, var(--color-primary));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px var(--color-shadow-hover),
+                0 0 0 3px color-mix(in srgb, #ffffff 50%, transparent);
+}
+
+/* 键盘聚焦：浅白光环，不用深色边框 */
+.archive-btn:focus {
+    outline: none;
+}
+
+.archive-btn:focus-visible {
+    outline: none;
+    border-color: color-mix(in srgb, #ffffff 90%, var(--color-primary));
+    box-shadow: 0 0 0 3px color-mix(in srgb, #ffffff 55%, transparent),
+                0 0 18px color-mix(in srgb, #ffffff 60%, transparent),
+                0 4px 14px var(--color-shadow);
+}
+
+/* 面板展开时（选中态）：边框改为浅白色 + 白色光环 */
+.archive-btn.active {
+    color: var(--color-primary);
+    border-color: color-mix(in srgb, #ffffff 90%, var(--color-primary));
+    box-shadow: 0 0 0 3px color-mix(in srgb, #ffffff 55%, transparent),
+                0 0 16px color-mix(in srgb, #ffffff 55%, transparent),
+                0 4px 14px var(--color-shadow);
+}
+
+.archive-btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* 展开面板 */
+.archive-panel {
+    display: none;
+    width: 300px;
+    max-height: 380px;
+    margin-bottom: var(--space-sm);
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 16px 40px var(--color-shadow-hover);
+    transform-origin: bottom left;
+}
+
+.archive-panel.active {
+    display: flex;
+    animation: archivePanelIn 0.18s ease;
+}
+
+@keyframes archivePanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 页签 */
+.archive-tabs {
+    display: flex;
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+    background: var(--color-bg-secondary);
+    border-bottom: 1px solid var(--color-border);
+    flex-shrink: 0;
+}
+
+.archive-tab {
+    flex: 1;
+    padding: 6px var(--space-sm);
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    font-family: var(--ui-serif);
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.archive-tab:hover {
+    color: var(--color-text);
+}
+
+.archive-tab.active {
+    background: var(--color-bg);
+    color: var(--color-primary);
+    font-weight: 600;
+    box-shadow: 0 1px 3px var(--color-shadow);
+}
+
+/* 列表 */
+.archive-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--space-xs);
+    scrollbar-width: thin;
+}
+
+.archive-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.archive-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.archive-list::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+}
+
+.archive-list::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-muted);
+}
+
+.archive-item {
+    display: block;
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-md);
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.archive-item:hover {
+    background: var(--color-bg-secondary);
+}
+
+.archive-item-title {
+    display: block;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.archive-item-meta {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    color: var(--color-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.archive-empty {
+    padding: var(--space-xl) var(--space-md);
+    text-align: center;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+}
+
+/* 右键菜单 */
+.archive-menu {
+    position: fixed;
+    z-index: 10003;
+    display: none;
+    min-width: 132px;
+    padding: var(--space-xs);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 12px 30px var(--color-shadow-hover);
+}
+
+.archive-menu.active {
+    display: block;
+    animation: archivePanelIn 0.14s ease;
+}
+
+.archive-menu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    width: 100%;
+    padding: 7px 10px;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.archive-menu-item:hover {
+    background: var(--color-bg-secondary);
+    color: var(--color-primary);
+}
+
+.archive-menu-item.is-danger:hover {
+    color: var(--color-accent);
+}
+
+/* 「固定按钮」已启用 */
+.archive-menu-item.is-active {
+    color: var(--color-link);
+}
+
+.archive-menu-item.is-active:hover {
+    color: var(--color-link-hover);
+}
+
+.archive-menu-item svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* 隐藏提示：文案偏长，两行左对齐显示；底色跟随当前主题（浅色卡片 + 细边框） */
+.toast.archive-hint {
+    max-width: min(460px, calc(100vw - 32px));
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-bg-secondary);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 8px 24px var(--color-shadow-hover);
+    white-space: pre-line;
+    text-align: left;
+    line-height: 1.6;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .archive-dock {
+        left: var(--space-md);
+        bottom: var(--space-md);
+    }
+
+    .archive-panel {
+        width: min(300px, calc(100vw - 32px));
+        max-height: 60vh;
+    }
+}

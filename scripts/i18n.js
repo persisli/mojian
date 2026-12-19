@@ -129,6 +129,23 @@ const i18n = {
             'settings.footer.prefix': '版权 © 2026',
             'settings.footer.studio': '聆息工作室',
 
+            // Archive (故纸堆)
+            'archive.title': '故纸堆',
+            'archive.tab.links': '链接',
+            'archive.tab.docs': '文档',
+            'archive.empty.links': '还没有导入过链接',
+            'archive.empty.docs': '还没有创建或编辑过文档',
+            'archive.docMeta': '更新于 {time} · {words} 字',
+            'archive.menu.clearLinks': '清空链接',
+            'archive.menu.clearDocs': '清空文档',
+            'archive.menu.pin': '固定按钮',
+            'archive.menu.unpin': '取消固定',
+            'archive.menu.hide': '隐藏按钮',
+            'archive.cleared.links': '链接已清空',
+            'archive.cleared.docs': '文档已清空',
+            'archive.hideHint': '故纸堆已隐藏：\n把鼠标移到页面左下角即可显示，或双击左下角区域',
+            'archive.storageFull': '本地存储空间不足，部分内容未能保存',
+
             // Welcome Screen
             'welcome.title': '优雅地阅读Markdown',
             'welcome.desc': '拖拽文件到此处，或点击选择文件',
@@ -368,6 +385,23 @@ const i18n = {
             // Sidebar Footer
             'settings.footer.prefix': 'Copyright © 2026',
             'settings.footer.studio': 'Lynx Studio',
+
+            // Archive
+            'archive.title': 'Keepsake Stack',
+            'archive.tab.links': 'Links',
+            'archive.tab.docs': 'Docs',
+            'archive.empty.links': 'No imported links yet',
+            'archive.empty.docs': 'No documents yet',
+            'archive.docMeta': 'Updated {time} · {words} words',
+            'archive.menu.clearLinks': 'Clear links',
+            'archive.menu.clearDocs': 'Clear documents',
+            'archive.menu.pin': 'Pin button',
+            'archive.menu.unpin': 'Unpin button',
+            'archive.menu.hide': 'Hide button',
+            'archive.cleared.links': 'Links cleared',
+            'archive.cleared.docs': 'Documents cleared',
+            'archive.hideHint': 'Stack hidden:\nMove the pointer to the bottom-left corner to show it, or double-click that corner',
+            'archive.storageFull': 'Local storage is full; some content was not saved',
 
             // Welcome Screen
             'welcome.title': 'Elegant Markdown Reading',

@@ -198,6 +198,9 @@ function updateStatusBarDisplay() {
             progressItem.style.display = statusBarItems.progress ? '' : 'none';
         }
     }
+
+    // 供样式层（如左下角故纸堆）避让状态栏
+    document.body.classList.toggle('status-bar-visible', statusBar.style.display !== 'none');
 }
 
 window.Mojian = window.Mojian || {};

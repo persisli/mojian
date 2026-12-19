@@ -1209,6 +1209,10 @@ function autoSaveContent(htmlContent) {
         localStorage.setItem('currentContent', markdown);
         localStorage.setItem('savedContent', markdown);
         localStorage.setItem('editorDraft', htmlContent);
+        // 实时归入故纸堆「文档」：标题改过或内容非空就落一份
+        if (window.Mojian.archiveRecordDoc) {
+            window.Mojian.archiveRecordDoc();
+        }
     } catch (e) {
         console.warn('Auto-save failed:', e);
     }

@@ -17,7 +17,7 @@
 (function () {
     'use strict';
 
-    var VERSION = '20261012';
+    var VERSION = '20261101';
 
     // ---- 延后加载清单（顺序即执行顺序）----
     var PRISM_FILES = [

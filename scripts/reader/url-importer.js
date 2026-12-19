@@ -1280,6 +1280,8 @@
         }
 
         if (M.saveContent) M.saveContent(name, markdown);
+        // 记入故纸堆「链接」：只记录解析成功的链接，标题 + 地址
+        if (M.archiveRecordLink) M.archiveRecordLink(url, name);
         if (M.updateReadingStats) M.updateReadingStats(state.wordCount);
         if (M.updateStatusBarDisplay) M.updateStatusBarDisplay();
     }

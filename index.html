@@ -51,6 +51,7 @@
     <link rel="stylesheet" href="styles/modals.css?v=20261010">
     <link rel="stylesheet" href="styles/toc.css?v=20261010">
     <link rel="stylesheet" href="styles/toast.css?v=20261010">
+    <link rel="stylesheet" href="styles/archive.css?v=20261107">
     <link rel="stylesheet" href="styles/prism-overrides.css?v=20261010">
     <!-- 响应式 & 无障碍（必须最后加载） -->
     <link rel="stylesheet" href="styles/responsive.css?v=20261010">
@@ -664,27 +665,69 @@
         </div>
     </footer>
 
+    <!-- 故纸堆：左下角悬浮入口（链接 / 文档） -->
+    <div class="archive-dock" id="archiveDock">
+        <div class="archive-panel" id="archivePanel">
+            <div class="archive-tabs">
+                <button class="archive-tab active" type="button" data-tab="links" data-i18n="archive.tab.links">链接</button>
+                <button class="archive-tab" type="button" data-tab="docs" data-i18n="archive.tab.docs">文档</button>
+            </div>
+            <div class="archive-list" id="archiveList"></div>
+        </div>
+        <button class="archive-btn" id="archiveBtn" type="button"
+                data-i18n-title="archive.title" title="故纸堆" aria-label="故纸堆" aria-haspopup="true">
+            <!-- 故纸堆：一摞层叠的纸 -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="8" width="12" height="12.5" rx="1.8"/>
+                <path d="M10.2 4.5h4.6a1.8 1.8 0 0 1 1.8 1.8v9.2"/>
+                <path d="M10.2 4.5a2.6 2.6 0 0 0-2.6 2.6V8"/>
+                <path d="M7 12h6M7 15h4"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- 故纸堆右键菜单 -->
+    <div class="archive-menu" id="archiveMenu" role="menu">
+        <button class="archive-menu-item" type="button" data-action="clear-links" role="menuitem">
+            <i data-lucide="unlink"></i>
+            <span data-i18n="archive.menu.clearLinks">清空链接</span>
+        </button>
+        <button class="archive-menu-item" type="button" data-action="clear-docs" role="menuitem">
+            <i data-lucide="file-x"></i>
+            <span data-i18n="archive.menu.clearDocs">清空文档</span>
+        </button>
+        <button class="archive-menu-item" type="button" data-action="pin" role="menuitem">
+            <i data-lucide="pin"></i>
+            <span data-i18n="archive.menu.pin">固定按钮</span>
+        </button>
+        <button class="archive-menu-item is-danger" type="button" data-action="hide" role="menuitem">
+            <i data-lucide="eye-off"></i>
+            <span data-i18n="archive.menu.hide">隐藏按钮</span>
+        </button>
+    </div>
+
     <!-- Toast Notification -->
     <div class="toast" id="toast">
         <span class="toast-message" id="toastMessage"></span>
     </div>
 
     <!-- Internationalization -->
-    <script src="scripts/i18n.js?v=20261025" defer></script>
+    <script src="scripts/i18n.js?v=20261107" defer></script>
 
     <!-- Core -->
     <script src="scripts/core/state.js?v=20261010" defer></script>
     <script src="scripts/core/utils.js?v=20261010" defer></script>
-    <script src="scripts/core/settings.js?v=20261020" defer></script>
+    <script src="scripts/core/settings.js?v=20261101" defer></script>
     <script src="scripts/core/paragraph-indent.js?v=20261010" defer></script>
     <script src="scripts/core/image-display.js?v=20261012" defer></script>
     <script src="scripts/core/site-prefs.js?v=20261010" defer></script>
-    <script src="scripts/core/lazy-loader.js?v=20261020" defer></script>
+    <script src="scripts/core/lazy-loader.js?v=20261101" defer></script>
 
     <!-- UI -->
     <script src="scripts/ui/toast.js?v=20261010" defer></script>
     <script src="scripts/ui/sidebar.js?v=20261010" defer></script>
-    <script src="scripts/ui/file-name-edit.js?v=20261010" defer></script>
+    <script src="scripts/ui/file-name-edit.js?v=20261101" defer></script>
+    <script src="scripts/ui/archive.js?v=20261107" defer></script>
 
     <!-- Reader -->
     <script src="scripts/reader/background.js?v=20261020" defer></script>
@@ -706,7 +749,7 @@
     <script src="scripts/easter-eggs/easter-eggs.js?v=20261010" defer></script>
 
     <!-- Entry -->
-    <script src="scripts/app.js?v=20261020" defer></script>
+    <script src="scripts/app.js?v=20261101" defer></script>
 
     <!-- 延后加载（首屏绘制后的空闲时段注入，顺序与原先的 defer 批次一致）：
          libs/turndown.js → editor/html-to-md.js → editor/toolbar.js → editor/history.js
