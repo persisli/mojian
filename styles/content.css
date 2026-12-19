@@ -35,9 +35,14 @@
 
 .welcome-content:hover {
     border-color: var(--color-primary);
-    background: color-mix(in srgb, var(--welcome-bg) 88%, var(--color-primary) 12%);
+    /* 高亮：提亮底色而不是压暗 */
+    background: color-mix(in srgb, var(--welcome-bg) 92%, #ffffff 8%);
     transform: translateY(-4px);
-    box-shadow: 0 12px 40px var(--color-shadow);
+    box-shadow:
+        0 12px 40px var(--color-shadow),
+        0 0 0 5px color-mix(in srgb, #ffffff 85%, transparent),
+        0 0 18px color-mix(in srgb, #ffffff 70%, transparent),
+        0 0 42px color-mix(in srgb, #ffffff 45%, transparent);
 }
 
 .welcome-content.drag-over {
@@ -56,6 +61,7 @@
 .welcome-content:hover .welcome-icon {
     color: var(--color-primary);
     transform: scale(1.05);
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-primary) 45%, transparent));
 }
 
 .welcome-title {

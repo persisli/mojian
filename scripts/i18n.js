@@ -125,6 +125,10 @@ const i18n = {
             'settings.statusBar.wordCount': '字数',
             'settings.statusBar.progress': '进度',
 
+            // Sidebar Footer
+            'settings.footer.prefix': '版权 © 2026',
+            'settings.footer.studio': '聆息工作室',
+
             // Welcome Screen
             'welcome.title': '优雅地阅读Markdown',
             'welcome.desc': '拖拽文件到此处，或点击选择文件',
@@ -360,6 +364,10 @@ const i18n = {
             'settings.statusBar.time': 'Time',
             'settings.statusBar.wordCount': 'Words',
             'settings.statusBar.progress': 'Progress',
+
+            // Sidebar Footer
+            'settings.footer.prefix': 'Copyright © 2026',
+            'settings.footer.studio': 'Lynx Studio',
 
             // Welcome Screen
             'welcome.title': 'Elegant Markdown Reading',

@@ -617,3 +617,62 @@ input[type="range"]::-moz-range-thumb {
 .status-toggle-btn:not(.active) {
     opacity: 0.5;
 }
+
+/* ========================================
+   Sidebar Footer (Copyright)
+   ======================================== */
+
+.sidebar-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: var(--space-lg);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--color-text-muted);
+    user-select: none;
+}
+
+.sidebar-footer-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.sidebar-footer-link {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.sidebar-footer-link:hover {
+    color: var(--color-link);
+    border-bottom-color: currentColor;
+}
+
+.sidebar-footer-divider {
+    color: var(--color-border);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.sidebar-footer-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.sidebar-footer-social svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+}
+
+.sidebar-footer-social:hover {
+    color: #FB7299;
+}
