@@ -59,5 +59,6 @@ coverage/
 *.seed
 *.pid.lock
 
+# 未使用的素材/草稿目录（体积大，不入库）
 news-mhtml/
 bg_refer/
