@@ -233,7 +233,7 @@
 - 滚动 / resize 用 requestAnimationFrame 与防抖处理，避免频繁重排
 - **背景图不在首屏关键路径上**：首次加载只落纯色底 + 其余全部界面样式，`--bg-pattern`（背景大图）等 `load` 之后的空闲时段再挂上；首屏之后切换背景立即生效（`scripts/reader/background.js` 的 `scheduleBgImageUnlock` / `applyPatternCssVars`）
 - **背景缩略图按需加载**：设置面板里的 8 张预览图地址放在 `data-bg-image` 上，只有对应面板被打开时才由 `hydrateBgSwatches()` 逐张预载并挂样式，不会一次把整组背景图全部拉下来
-- **回访直接复用本地缓存**：背景图下载完成后在 `localStorage`（`mojianBgCache`）记一笔时间戳，7 天内再次打开若命中记录就直接挂 `--bg-pattern`——刷新后不会先闪纯色背景，也不会重新下载（与 `_headers` 的 `max-age=604800` 对齐）
+- **回访直接复用本地缓存**：背景图下载完成后在 `localStorage`（`mojianBgCache`）记一笔时间戳，7 天内再次打开若命中记录就直接挂 `--bg-pattern`——刷新后不会先闪纯色背景，也不会重新下载
 - 文艺纹样 / 装饰全部用内联 SVG（base64）实现，无额外网络请求
 - 渲染 / 高亮 / 图表 / 转换所需的库都在本地 `libs/`：除字体（Google Fonts）与 Tiptap 的 CDN 引入外无其它外部请求，其余功能可完全离线使用
 
@@ -265,20 +265,6 @@
 python -m http.server 8090        # 或任意静态服务器
 # 浏览器打开 http://localhost:8090/index.html
 ```
-
-### Cloudflare Workers / Pages：静态资源缓存
-仓库根目录的 `_headers` 会被 Workers（Static Assets）/ Pages 自动读取并应用：
-
-| 匹配 | 响应头 | 说明 |
-|---|---|---|
-| `/*.png` | `Cache-Control: public, max-age=604800` | 背景位图，7 天内不再重复下载 |
-| `/*.webp` | 同上 | 祥云洒金等，7 天 |
-| `/assets/bg/*.svg` | 同上 | 国风四幅整幅画面，7 天 |
-
-CSS / JS 仍带 `?v=` 版本号，改版即可失效，因此不在这里设长缓存。
-
-> 如果你的 Worker 不是用 Static Assets 绑定，而是自己在 `fetch` 里读文件返回，`_headers` 不会自动生效，
-> 需要在返回前手动补同样的头（`png` / `webp` / `svg` 三类即可），否则浏览器每次都会重新下载背景图。
 
 ### 启用「粘贴链接导入网页正文」
 导入需要同源代理代取网页（浏览器直连会被目标站 CORS 拦住），在与 `index.html` 同目录执行：
