@@ -105,7 +105,12 @@ $RATE_DIR = sys_get_temp_dir() . '/mojian-proxy-rate';
 // 站点跑在 Cloudflare / Nginx 反代后面时置为 true：
 // 用 CF-Connecting-IP / X-Forwarded-For 的第一个地址当访客 IP。
 // 直连公网时保持 false（请求头可伪造，默认只信 REMOTE_ADDR）。
-$TRUST_PROXY_HEADER = false;
+// 容器/平台部署（Northflank 等）可用环境变量 TRUST_PROXY_HEADER=1 打开，见 Dockerfile。
+$TRUST_PROXY_HEADER = in_array(
+    strtolower(trim((string) getenv('TRUST_PROXY_HEADER'))),
+    ['1', 'true', 'yes', 'on'],
+    true
+);
 
 /* ================================================================
  * 工具

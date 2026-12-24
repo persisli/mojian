@@ -1,0 +1,13 @@
+.git
+.gitignore
+.box-agent/
+.box-agent-scratch/
+.kilo/
+.codeartsdoer/
+bg_refer/
+news-mhtml/
+*.log
+xtodo.txt
+Dockerfile
+.dockerignore
+README.md

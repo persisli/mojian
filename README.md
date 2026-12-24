@@ -314,11 +314,23 @@ PHP_CLI_SERVER_WORKERS=4 php -S localhost:8081
 
 需要说清楚的是：**令牌写在页面里，用户一打开开发者工具就能看到**（Network 面板的查询串、`scripts/reader/url-importer.js` 源码、控制台里的 `Mojian.urlImporterDebug`），`Sec-Fetch-Site` 之类的头也能被脚本伪造。所以这一层挡的是「扫到 `/proxy.php` 就白用」的盲扫与跨站滥用，不是有心人。真要限死访问，请给整站加一层认证（HTTP Basic / Cloudflare Access）、或给代理加域名白名单，并保持令牌为随机串、限速开启。
 
+### 部署到 Northflank（或任意容器平台）
+仓库根目录已带 `Dockerfile`（`php:8.2-apache`：静态站点 + `proxy.php` 一起跑）和 `.dockerignore`。
+
+1. Northflank 建服务 → 关联 GitHub 仓库 → **Build options** 选 **Dockerfile**，路径填 `Dockerfile`（用仓库根目录）；**不要选 Buildpack**（本仓库没有 `package.json`，任何 stack 都识别不出语言）。
+2. 端口：容器默认监听 **8080**（平台注入了 `PORT` 环境变量时会自动改用它），把服务的 Port 设为 `8080`（或保持你选的端口并在环境变量里加 `PORT=<那个端口>`）。
+3. 环境变量：`TRUST_PROXY_HEADER=1` 已写在镜像里（Northflank 的流量走反代，不打开的话 `proxy.php` 的同源校验会因内部端口 8080 与公网 443 对不上而返回 403）；若在同一环境里改 `PORT`，记得保留它。
+4. 部署后自检：`https://<你的域名>/proxy.php?ping=1` 应返回带 `"ok":true` 的 JSON；页面打开后按 `Ctrl+V` 粘链接能导入即成功。
+
+> 本地验证：`docker build -t mojian . && docker run -p 8080:8080 mojian`，打开 `http://localhost:8080/`。
+> 只想纯静态、不要 URL 导入：删掉 `proxy.php` 与 `scripts/reader/url-importer.js` 里的代理通道即可，但 Northflank 仍需 Dockerfile（它不直接托管裸静态仓库）。
+
 ### 部署形态对照
 
 | 形态 | URL 导入 | 说明 |
 |---|---|---|
 | PHP 虚拟主机（cPanel 等） | ✅ | 整个目录原样上传即可，无需改代码 |
+| Northflank / 容器平台（Dockerfile） | ✅ | 用仓库根目录的 `Dockerfile`（`php:8.2-apache`），服务 Port 填 `8080` |
 | 本地 `php -S` | ✅ | 开发与自用最方便 |
 | 纯静态托管（Vercel / Netlify / Cloudflare Pages / Wasmer） | ❌ | 不执行 PHP，`proxy.php` 只会被当静态文件返回；需另写一个 `fetch` 版 Serverless 函数端点，再把 `LOCAL_PROXY_PING` 与 `FETCH_CHANNELS[0].template` 指向该端点 |
 | `file://` 直接打开 | ❌ | 除 URL 导入外功能齐全 |
